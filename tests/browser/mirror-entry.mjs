@@ -25,7 +25,9 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `No horizontal overflow at ${width}px`);
     const nav = page.locator(width < 781 ? '.lj-mobile-nav' : '.lj-desktop-nav');
     assert.ok(await nav.locator('a[href="/mirror/"]').isVisible());
-    if (width < 781) assert.equal(await nav.locator('a').count(), 5);
+    assert.ok(await nav.locator('a[href="/industry/"]').isVisible());
+    assert.ok(await page.locator('.lj-industry-entry[href="/industry/"]').isVisible());
+    if (width < 781) assert.equal(await nav.locator('a').count(), 6);
     const boxes = await page.locator('.lj-nav-inner > *').evaluateAll(elements => elements.filter(el => getComputedStyle(el).display !== 'none' && getComputedStyle(el).position !== 'fixed').map(el => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right }; }));
     for (let i = 1; i < boxes.length; i++) assert.ok(boxes[i].left >= boxes[i - 1].right - 1, `Header controls do not overlap at ${width}px`);
     report.viewports.push({ width, firstScreenEntry: true, noOverflow: true, navigationVisible: true });

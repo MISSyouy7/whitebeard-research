@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080f1b"><meta name="description" content="路见资本每日产业推演。从真实收盘数据出发，体验四关模拟经营决策，查看个人成绩单与历史案例。">
+<title>每日产业推演 · 路见资本</title>
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="preload" href="night.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="game.js"></script>
+</head>
+<body>
+<header><div class="wrap navbar">
+<a class="brand" href="../" aria-label="返回路见资本官网"><img src="mark.svg" alt=""><b>路见资本</b><i></i><span>每日产业推演</span></a>
+<nav aria-label="辅助功能">
+<button class="navbtn" data-act="library" aria-label="推演期刊"><span data-icon="grid"></span><span>全部期刊</span></button>
+<button class="navbtn" data-act="archive" aria-label="盘面档案"><span data-icon="book"></span><span>盘面档案</span></button>
+<button class="navbtn" data-act="sound" id="sound" aria-label="开启音效"></button>
+<i></i>
+<button id="player" data-act="profile" aria-label="查看研究员进度"></button>
+</nav>
+</div></header>
+<main class="wrap" id="app" tabindex="-1"><p class="mini">正在读取推演档案…</p></main>
+<footer class="wrap" id="foot"></footer>
+<dialog id="modal" aria-labelledby="modtitle"><div id="sheet"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>请打开 JavaScript 后再开始互动推演。</noscript>
+</body></html>

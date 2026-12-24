@@ -38,11 +38,24 @@ export function SiteNavigation() {
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
   }, [pathname, researchPage]);
 
-  const desktop = [{ id: 'news', name: '热点新闻', href: '/#news' }, { id: 'limit-up', name: '涨停复盘', href: '/#limit-up' }, { id: 'research', name: '研究洞察', href: '/research/' }, { id: 'mirror', name: '股市照妖镜', href: '/mirror/' }, { id: 'about', name: '关于路见', href: '/#about' }];
+  // Static game entry, outside the Next.js router.
+  const industryHref = `${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ''}/industry/`;
+  const desktop = [{ id: 'news', name: '热点新闻', href: '/#news' }, { id: 'limit-up', name: '涨停复盘', href: '/#limit-up' }, { id: 'research', name: '研究洞察', href: '/research/' }, { id: 'mirror', name: '股市照妖镜', href: '/mirror/' }];
   const mobile = [{ id: 'home', name: '首页', href: '/#top' }, { id: 'news', name: '快讯', href: '/#news' }, { id: 'limit-up', name: '复盘', href: '/#limit-up' }, { id: 'research', name: '研究', href: '/research/' }, { id: 'mirror', name: '照妖镜', href: '/mirror/' }];
   return <>
-    <nav className="lj-desktop-nav" aria-label="主导航">{desktop.map(item => <Link key={item.id} href={item.href} className={item.id === 'mirror' ? 'lj-mirror-nav' : undefined} aria-current={active === item.id ? 'location' : undefined}>{item.name}</Link>)}</nav>
-    <nav className="lj-mobile-nav" aria-label="手机快捷导航">{mobile.map(item => <Link key={item.id} href={item.href} className={item.id === 'mirror' ? 'lj-mirror-nav' : undefined} aria-current={active === item.id ? 'location' : undefined}><NavIcon type={item.id as Section} /><span>{item.name}</span></Link>)}</nav>
+    <nav className="lj-desktop-nav" aria-label="主导航">{desktop.map(item => <Link key={item.id} href={item.href} className={item.id === 'mirror' ? 'lj-mirror-nav' : undefined} aria-current={active === item.id ? 'location' : undefined}>{item.name}</Link>)}
+      <a className="lj-industry-nav" href={industryHref}>产业推演</a>
+      <Link href="/#about" aria-current={active === 'about' ? 'location' : undefined}>关于路见</Link>
+    </nav>
+    <nav className="lj-mobile-nav" aria-label="手机快捷导航">{mobile.map(item => <Link key={item.id} href={item.href} className={item.id === 'mirror' ? 'lj-mirror-nav' : undefined} aria-current={active === item.id ? 'location' : undefined}><NavIcon type={item.id as Section} /><span>{item.name}</span></Link>)}
+      <a className="lj-industry-nav" href={industryHref} aria-label="每日产业推演">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="m10 8 6 4-6 4z" />
+        </svg>
+        <span>推演</span>
+      </a>
+    </nav>
   </>;
 }
 

@@ -3,6 +3,7 @@ import {loadIssue,clean,issueScore} from './editions.js';
 "use strict";
 const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal');
 const paths={
+share:'<path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/>',
 book:'<path d="M12 6C9 3.8 5 4 2 5v14c3-1 7-1.2 10 1 3-2.2 7-2 10-1V5c-3-1-7-1.2-10 1Zm0 0v14"/>',
 sound:'<path d="M11 4 6 9H3v6h3l5 5zM15 9q3 3 0 6M18 5q7 7 0 14"/>',
 mute:'<path d="M11 4 6 9H3v6h3l5 5zM16 9l6 6m0-6-6 6"/>',
@@ -118,6 +119,7 @@ function footer(){
  $('#foot').innerHTML='<span class="footnote">'+icon('info')+'投资者教育体验 · 模拟情节不构成投资建议</span><div class="row">'+(state.a.length?'<button class="linkbtn" data-act="reset">'+icon('reset')+'重新开始</button>':'')+'<span class="footnote">'+icon(saved?'save':'info')+(saved?(state.a.length?'进度已保存在本机':'本机自动保存'):'仅本次有效')+'</span></div>';
 }
 function paint(html,scroll=true){
+ $('.siteExplore').hidden=screen!=='home'&&screen!=='report';
  updateHeader();app.innerHTML='<section>'+html+'</section>';footer();
  if(scroll){window.scrollTo(0,0);app.focus({preventScroll:true})}
 }
@@ -284,6 +286,40 @@ function show(title,html,tag=''){
  if(!modal.open)modal.showModal();modal.scrollTop=0;
 }
 function close(){if(modal.open)modal.close()}
+function issueLink(){
+ // Keep a shared challenge on the same edition even after the daily update.
+ const url=new URL('./',location.href);
+ url.searchParams.set('date',items[currentIndex].date);
+ return url.href;
+}
+function sharePanel(){
+ const nativeButton=typeof navigator.share==='function'
+  ? '<button class="smallbtn" data-act="send">'+icon('share')+'系统分享</button>' : '';
+ show('分享本期推演','<img class="shareCover" src="share.jpg" width="1200" height="630" alt="路见资本 · 每日产业推演">'+
+  '<h3>'+issueName+' · '+clean(items[currentIndex].title)+'</h3>'+
+  '<p>邀请朋友挑战同一期。链接不会带上你的选择和分数。</p>'+
+  '<textarea rows="2" class="shareUrl" aria-label="本期链接" readonly></textarea>'+
+  '<div class="siteActions"><button class="enterSite" data-act="copy">复制本期链接</button>'+nativeButton+'</div>'+
+  '<p id="shareStatus" role="status"></p><a href="../">去路见资本官网首页 ↗</a>','sharePanel');
+ const field=$('.shareUrl');
+ field.value=issueLink();
+ field.addEventListener('click',()=>field.select());
+}
+async function shareIssue(native){
+ const field=$('.shareUrl'),status=$('#shareStatus');
+ try {
+  if(native){
+   await navigator.share({title:document.title,text:'路见资本 · 每日产业推演 '+issueName+'｜'+items[currentIndex].title,url:field.value});
+  }else{
+   await navigator.clipboard.writeText(field.value);
+   status.textContent='链接已复制，发给朋友一起挑战吧。';
+  }
+ }catch(error){
+  if(error.name==='AbortError'||!field.isConnected)return;
+  field.focus();field.select();
+  status.textContent='请长按或选中上方链接，手动复制。';
+ }
+}
 function library(){
  const links=items.map((item,i)=>{
   let savedState;
@@ -324,6 +360,9 @@ function handle(action,i){
  case 'start':close();beep('flip');start();break;
  case 'home':close();home();break;
  case 'library':library();break;
+ case 'share':sharePanel();break;
+ case 'copy':void shareIssue(false);break;
+ case 'send':void shareIssue(true);break;
  case 'archive':archive();break;
  case 'chapter':chapterModal(i);break;
  case 'profile':profile();break;

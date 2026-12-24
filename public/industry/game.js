@@ -75,19 +75,32 @@ const due=[
  ['丙 · 机器人企业','连续三年经营现金流为负，应收账款增长快于收入。']
 ];
 const letters="ABCD", key=issueKey(items[currentIndex].date);
-let saved=true, volume=false, audioCtx, toastTimer;
+let saved=true, audioCtx, toastTimer;
 function read(k){try{return localStorage.getItem(k)}catch{saved=false;return null}}
 function write(k,v){try{localStorage.setItem(k,v)}catch{saved=false}}
 let state={a:[],proof:null,seen:0,finished:false};
 try {const x=JSON.parse(read(key));if(x&&Array.isArray(x.a)&&x.a.length<=4&&x.a.every((i,k)=>Number.isInteger(i)&&i>=0&&i<(issue?chapter[k].options.length:k<2?3:4))&&(x.proof===null||(x.a.length===4&&[0,1,2].includes(x.proof)))&&Number.isInteger(x.seen)&&x.seen>=0&&x.seen<=x.a.length&&(!x.finished||x.proof!==null))state=x}catch{}
-volume=read('lujian-industry-sound')==='1';
+const soundKey='lujian-industry-sound';
+let volume=read(soundKey)!=='0';
 let screen='home',selected=-1,stage=0;
 const persist=()=>write(key,JSON.stringify(state));
+// Initialise only from a gesture. A browser audio failure is not a mute preference.
+function soundUnavailable(){
+ if(!volume)return;
+ volume=false;
+ updateHeader();
+ toast('当前环境暂不支持音效')
+}
 function beep(mode='tap'){
  if(!volume)return;
- try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();const c=audioCtx;if(c.state==='suspended')c.resume();
+ try{
+ if(!audioCtx||audioCtx.state==='closed')audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ const c=audioCtx;
+ if(c.state==='suspended'||c.state==='interrupted'){
+  c.resume().catch(()=>{if(c===audioCtx)soundUnavailable()});
+ }
  const tones=mode==='win'?[392,523,659,784]:mode==='end'?[392,494,587,784,988]:mode==='flip'?[392,523]:mode==='study'?[349,294]:[580];
- tones.forEach((hz,i)=>{let t=c.currentTime+.07*i,o=c.createOscillator(),v=c.createGain();o.type='triangle';o.frequency.value=hz;v.gain.setValueAtTime(.00001,t);v.gain.exponentialRampToValueAtTime(.09,t+.01);v.gain.exponentialRampToValueAtTime(.00001,t+.22);o.connect(v);v.connect(c.destination);o.start(t);o.stop(t+.24)})}catch{volume=false;updateHeader();toast('当前环境暂不支持音效')}
+ tones.forEach((hz,i)=>{let t=c.currentTime+.07*i,o=c.createOscillator(),v=c.createGain();o.type='triangle';o.frequency.value=hz;v.gain.setValueAtTime(.00001,t);v.gain.exponentialRampToValueAtTime(.09,t+.01);v.gain.exponentialRampToValueAtTime(.00001,t+.22);o.connect(v);v.connect(c.destination);o.start(t);o.stop(t+.24)})}catch{soundUnavailable()}
 }
 function toast(str){let el=$('#toast');clearTimeout(toastTimer);el.textContent=str;el.className='show';toastTimer=setTimeout(()=>el.className='',2400)}
 function calc(i){let {n,p,c}=contracts[i];return {rev:n*p,profit:n*(p-c),later:n*(p-c-10),final:n*(p-c-2.5),lost:n*2.5,q1:n*(p-c-10)/4,q2:n*(p-c)/4}}
@@ -98,7 +111,7 @@ const level=()=>xp()>=100?2:1;
 const role=()=>level()===2?'产业研究员':'见习研究员';
 function meter(w){return '<div class="meter"><b style="width:'+w+'%"></b></div>'}
 function updateHeader(){
- let s=$('#sound');s.innerHTML=icon(volume?'sound':'mute');s.title=volume?'关闭音效':'开启音效';s.setAttribute('aria-label',s.title);s.setAttribute('aria-pressed',String(volume));
+ let s=$('#sound');s.disabled=false;s.innerHTML=icon(volume?'sound':'mute');s.title=volume?'关闭音效':'开启音效';s.setAttribute('aria-label',s.title);s.setAttribute('aria-pressed',String(volume));
  $('#player').innerHTML='<img alt="" src="avatar.svg"><div class="playerinfo"><div><span>'+role()+'</span><strong>Lv.'+level()+'</strong></div>'+meter(xp()%100)+'</div>';
 }
 function footer(){
@@ -306,7 +319,7 @@ function profile(){
  show('研究员档案','<div class="playercard"><img alt="" src="avatar.svg"><div><b>'+role()+' · Lv.'+level()+'</b><div>累计 '+xp()+' XP　·　完成 '+pack()+' / 4 关</div></div></div>'+meter(xp()%100)+'<p>累计 100 XP 晋升为产业研究员。积分和选择仅在当前浏览器保存，重新推演会清空本局进度。</p><div class="facts">'+chapter.map((c,i)=>clueLine(c.name,i<state.a.length?'+'+(grades()[i]+(i===3&&state.proof===(issue?.proof.answer??0)?10:0))+' XP':'待挑战')).join('')+'</div><details><summary>本期计分方式</summary><p>四关按本期模拟条件分别计 30、40、50、30 XP，最后的证据核验另计 10 XP。答错可以继续，市场涨跌不计分。</p></details>'+(state.finished?'<button class="primary" data-act="start">查看成绩单</button>':''))
 }
 function handle(action,i){
- if(action!=='pick'&&action!=='submit'&&action!=='next'&&action!=='sound')beep();
+ if(!['start','pick','submit','next','sound'].includes(action))beep();
  switch(action){
  case 'start':close();beep('flip');start();break;
  case 'home':close();home();break;
@@ -319,7 +332,18 @@ function handle(action,i){
  case 'submit':submit();break;
  case 'next':next();break;
  case 'hint':show('推演提示','<p>'+(issue?chapter[stage].hint:['先算每件产品赚多少钱，再乘以交付数量。<br><br>毛利润 =（单价 − 单位成本）× 销量','先算没有提价的季度少赚多少。每季度交付量等于年销量的四分之一，全年变动只发生在第一季度。','把自己当成要收回 10 亿现金的买家。一年的利润已知，你还缺少哪些有关未来回款的资料？','先说出原来做决定所依据的事实，再想想需要什么新信息才能把它推翻。'][stage])+'</p><button class="primary" data-act="close">继续决策</button>');break;
- case 'sound':volume=!volume;write('lujian-industry-sound',volume?'1':'0');updateHeader();toast(volume?'音效已开启':'音效已关闭');beep('flip');break;
+ case 'sound':
+  volume=!volume;
+  write(soundKey,volume?'1':'0');
+  updateHeader();
+  toast(volume?'音效已开启':'音效已关闭');
+  if(volume)beep('flip');
+  else if(audioCtx){
+   const old=audioCtx;
+   audioCtx=undefined;
+   old.close?.()?.catch(()=>{});
+  }
+  break;
  case 'reset':show('重新推演本期？','<p>本局的选择、积分和成绩单会被清空。你可以重新签下另一份合同，看看结果有什么不同。</p><div class="resetBtns"><button class="smallbtn" data-act="close">保留进度</button><button class="primary" data-act="again">重新开始</button></div>');break;
  case 'again':close();state={a:[],proof:null,seen:0,finished:false};persist();start();break;
  }

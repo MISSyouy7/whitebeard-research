@@ -19,4 +19,6 @@ for(const name of readdirSync(src).filter(n=>n.endsWith('.json')).sort()){
  items.push({date:day,title});
 }
 writeFileSync(out+'/catalog.json',JSON.stringify(items,null,2)+'\n');
+// Give the homepage the same edition as the game without shipping the full archive.
+writeFileSync('lib/industry-latest.json', JSON.stringify(items.at(-1), null, 2)+'\n');
 console.log('Industry cases: '+items.length+'; latest '+items.at(-1).date);

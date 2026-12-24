@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { MarketData } from "../../lib/market-types";
+import latestIssue from "../../lib/industry-latest.json";
 import { feedIsOld } from "./market-ui";
 
 const destinations = [
@@ -75,22 +76,21 @@ export function GlassHero({
           沿着事实与证据，形成自己的判断。
         </p>
         <nav className="lj-hero-destinations" aria-label="首页主要入口">
-          <div className="lj-hero-games">
-            <Link className="lj-hero-destination lj-mirror-entry" href="/mirror/">
-              <div>
-                <strong>股市照妖镜</strong>
-                <small>模拟交易，复盘得失</small>
-              </div>
-              <span aria-hidden="true">↗</span>
-            </Link>
-            <a className="lj-hero-destination lj-industry-entry" href={`${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ""}/industry/`}>
-              <div>
-                <strong>每日产业推演</strong>
-                <small>盘面出题，四关推演</small>
-              </div>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          <a
+            className="lj-industry-entry"
+            href={`${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ""}/industry/`}
+          >
+            <div>
+              <strong>每日产业推演</strong>
+              <time dateTime={latestIssue.date}>{latestIssue.date.slice(5).replace("-", ".")}</time>
+              <small>{latestIssue.title}</small>
+            </div>
+            <span>开始推演
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M2 8h12m-5-5 5 5-5 5" />
+              </svg>
+            </span>
+          </a>
           {destinations.map((item) => (
             <Link
               className="lj-hero-destination"

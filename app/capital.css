@@ -2367,7 +2367,7 @@
   }
   .lj-site .lj-mobile-nav {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     position: fixed;
     left: 0;
     right: 0;
@@ -4316,65 +4316,97 @@
   .lj-card-top { flex-wrap: wrap; gap: 6px 12px; }
 }
 
-/* Keep both simulations one tap away on desktop and mobile. */
-.lj-hero-games {
+/* A single featured daily case. The simulator remains accessible in the footer. */
+.lj-site .lj-industry-entry {
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-.lj-hero-games .lj-hero-destination {
-  grid-template-columns: minmax(0, 1fr) 14px;
-  gap: 5px;
-}
-.lj-site .lj-hero-destination.lj-mirror-entry {
-  background: linear-gradient(135deg, #9e3438, #78252e);
-  border-color: #8c2d33;
-  box-shadow: inset 0 1px #ffffff33, 0 8px 20px #8b313322;
-}
-.lj-site .lj-mirror-entry strong,
-.lj-site .lj-mirror-entry > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 92px;
+  padding: 16px 22px;
+  border-radius: 15px;
   color: #fff;
+  background:
+    repeating-radial-gradient(circle at 80% 155%, transparent 0 15px, #ffddd916 16px, transparent 17px 25px) right / 52% 100% no-repeat,
+    linear-gradient(115deg, #7d242f, #a8373f 64%, #902630);
+  box-shadow: inset 0 1px #ffffff33, 0 8px 20px #84242c22;
+  transition: box-shadow 160ms, filter 160ms;
 }
-.lj-site .lj-mirror-entry small {
-  color: #fff0f0;
+.lj-site .lj-industry-entry:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 8px 22px #84242c39;
 }
-.lj-site .lj-hero-destination.lj-mirror-entry:hover {
-  background: linear-gradient(135deg, #8c2d33, #66202a);
-  border-color: #66202a;
+.lj-industry-entry strong {
+  font-size: 19px;
+  line-height: 1.45;
+  letter-spacing: 1px;
 }
-.lj-site .lj-hero-destination.lj-industry-entry {
-  background: linear-gradient(135deg, #203a52, #112235);
-  border-color: #25445d;
+.lj-industry-entry time {
+  display: inline-block;
+  margin-left: 10px;
+  font: 12px/1.5 ui-monospace, monospace;
+  color: #ffe2d9;
+  vertical-align: 2px;
 }
-.lj-site .lj-hero-destination.lj-industry-entry:hover {
-  background: #17364a;
-  border-color: #267666;
+.lj-industry-entry small {
+  display: block;
+  margin-top: 4px;
+  color: #fff2ea;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }
-.lj-site .lj-industry-entry strong { color: white; }
-.lj-site .lj-industry-entry small { color: #d7e9f8; }
-.lj-site .lj-industry-entry > span { color: #73f4d9; }
-.lj-site .lj-industry-nav { color: #1c4d56; font-weight: 700; }
-.lj-site .lj-mirror-nav {
-  color: #8c2d33;
+.lj-industry-entry > span {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  min-height: 38px;
+  padding-inline: 15px;
+  border-radius: 99px;
+  background: #fff9f4;
+  color: #85252f;
+  font-size: 13px;
   font-weight: 700;
+}
+.lj-site .lj-desktop-nav .lj-industry-nav {
+  color: #912e35;
+  font-weight: 700;
+}
+.lj-desktop-nav .lj-industry-nav::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 7px;
 }
 @media (min-width: 781px) and (max-width: 950px) {
   .lj-nav-inner { gap: 12px; }
-  .lj-desktop-nav { gap: 8px; }
+  .lj-desktop-nav { gap: 10px; }
 }
 @media (max-width: 780px) {
-  .lj-mobile-nav .lj-industry-nav { background: #e2efee; }
-  .lj-mobile-nav .lj-mirror-nav {
-    background: #f3e6e8;
-    border-radius: 11px;
+  .lj-site .lj-mobile-nav .lj-industry-nav {
+    justify-self: center;
+    width: min(100%, 78px);
+    border-radius: 12px;
+    background: #942f38;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 3px 10px #78252e22;
   }
+  .lj-site .lj-industry-entry {
+    min-height: 80px;
+    padding: 13px 14px;
+    border-radius: 13px;
+    gap: 8px;
+  }
+  .lj-industry-entry strong { font-size: 16px; }
+  .lj-industry-entry small { font-size: 12px; }
+  .lj-industry-entry time { font-size: 11px; margin-left: 7px; }
+  .lj-industry-entry > span { padding-inline: 10px; font-size: 12px; gap: 5px; min-height: 34px; }
 }
-
-@media (max-width: 410px) {
-  .lj-hero-games .lj-hero-destination {
-    padding-inline: 8px;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .lj-hero-games .lj-hero-destination > span { display: none; }
+@media (max-width: 379px) {
+  .lj-industry-entry > span { font-size: 0; gap: 0; width: 34px; padding: 0; justify-content: center; }
 }

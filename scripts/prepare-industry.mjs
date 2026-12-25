@@ -21,7 +21,14 @@ for(const name of readdirSync(src).filter(n=>n.endsWith('.json')).sort()){
  latestIssue=x;
 }
 writeFileSync(out+'/catalog.json',JSON.stringify(items,null,2)+'\n');
-writeFileSync(out+'/latest.json',JSON.stringify({catalog:items,issue:latestIssue})+'\n');
+const bundle=JSON.stringify({catalog:items,issue:latestIssue});
+writeFileSync(out+'/latest.json',bundle+'\n');
+// Inline only the checked, public editorial bundle. Escape '<' so JSON cannot end its script element.
+const htmlPath='public/industry/index.html';
+const initial=readFileSync(htmlPath,'utf8');
+const marker=/<script id="industry-initial" type="application\/json">[\s\S]*?<\/script>/;
+if(!marker.test(initial))throw new Error('Missing industry initial-data marker');
+writeFileSync(htmlPath,initial.replace(marker,()=>'<script id="industry-initial" type="application/json">'+bundle.replace(/</g,'\\u003c')+'</script>'));
 // Give the homepage the same edition as the game without shipping the full archive.
 writeFileSync('lib/industry-latest.json', JSON.stringify(items.at(-1), null, 2)+'\n');
 console.log('Industry cases: '+items.length+'; latest '+items.at(-1).date);

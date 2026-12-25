@@ -4470,3 +4470,18 @@
 }
 
 @media (max-width:780px) { .lj-glass-hero-art { opacity: .7; } .lj-site .lj-home-link-grid > a { gap: 8px; } }
+
+/* Avoid expensive translucent blur and animation layers on lower-power phones. */
+@media(max-width:780px){
+  .lj-site .lj-header,.lj-site .lj-mobile-nav,.lj-site .lj-follow-dialog,.lj-site .lj-search-dialog,.lj-site .lj-hero-chart,.lj-site .lj-chart-panel,.lj-site .lj-stock-card,.lj-site .lj-news-main { backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+  .lj-site .lj-header,.lj-site .lj-mobile-nav{background:#f9fafc}
+  .lj-site .lj-follow-dialog::backdrop,.lj-site .lj-search-dialog::backdrop{backdrop-filter:none}
+  .lj-site .lj-glass-hero-art,.lj-site .lj-hero-orb{filter:none!important}
+  .lj-site .lj-lite-orb{box-shadow:none}
+  .lj-site .lj-glass-hero,.lj-site .lj-stock-card,.lj-site .lj-chart-panel,.lj-site .lj-news-main{box-shadow:none}
+  .lj-site .lj-hero-visual{display:none}
+  .lj-site .lj-glass-hero-copy{padding:18px 19px}
+  .lj-site .lj-home-link-grid{display:none}
+  .lj-site .lj-about{content-visibility:auto;contain-intrinsic-size:auto 180px}
+  .lj-site .lj-stock-card{content-visibility:auto;contain-intrinsic-size:auto 170px}
+}

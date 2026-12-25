@@ -215,3 +215,13 @@ dialog::backdrop{background:#030917c2;backdrop-filter:blur(6px)}dialog[open]{ani
   .industry-bottom-nav a{display:grid;place-items:center;min-height:44px;color:#c4d4e5;font-size:13px;text-decoration:none;border-radius:9px}
   .industry-bottom-nav a[aria-current="page"]{background:#942f38;color:#fff;font-weight:700}
 }
+
+@media(max-width:780px){
+  .stage{background:linear-gradient(145deg,#1d3041,#101b2b);min-height:112px}
+  .stage.current{background:linear-gradient(145deg,#17483f,#101b2b)}
+  .stage.unlocked{background:linear-gradient(145deg,#23384b,#101b2b)}
+  .stage:before{display:none}
+  .stageTitle{ text-shadow:none }
+  dialog::backdrop,.pophead{backdrop-filter:none}
+  .stage,.primary,.navbtn{transition:none}
+}

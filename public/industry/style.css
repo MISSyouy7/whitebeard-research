@@ -203,3 +203,15 @@ dialog::backdrop{background:#030917c2;backdrop-filter:blur(6px)}dialog[open]{ani
  .siteActions>*{padding:0 6px;font-size:.82rem}
  .siteExplore:not([hidden]){padding:15px 13px}
 }
+
+/* Mobile: avoid continuous decorative animation and heavy first-screen artwork. */
+.industry-bottom-nav {display:none}
+@media(max-width:780px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .art{background:radial-gradient(ellipse at 85% 20%,#285052,#121d32 62%,#0b1422)}
+  .motes,.motes:before{display:none!important;animation:none!important}
+  #app>section,dialog[open]{animation:none}
+  .industry-bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#101c2df7;border-top:1px solid #26374e;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));gap:4px}
+  .industry-bottom-nav a{display:grid;place-items:center;min-height:44px;color:#c4d4e5;font-size:13px;text-decoration:none;border-radius:9px}
+  .industry-bottom-nav a[aria-current="page"]{background:#942f38;color:#fff;font-weight:700}
+}

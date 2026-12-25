@@ -36,3 +36,10 @@ test('Published daily data is structurally valid',()=>{
  }
 });
 
+
+test('Latest issue bundle loads with one request and keeps archive links',async()=>{
+ const x=fixture();let paths=[];
+ const fetchData=async p=>{paths.push(p);if(p==='issues/latest.json')return {catalog:[first,{date:d,title:x.title.join('')}],issue:x};throw Error('unexpected request');};
+ assert.equal((await loadIssue(null,fetchData,after)).issue.date,d);assert.deepEqual(paths,['issues/latest.json']);
+ paths=[];assert.equal((await loadIssue(first.date,fetchData,after)).i,0);assert.deepEqual(paths,['issues/latest.json']);
+});

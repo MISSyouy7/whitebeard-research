@@ -37,9 +37,16 @@ export function issueScore(x,answers,proof){
  return answers.map((v,i)=>(x.chapters[i].answer===v?[30,40,50,30][i]:0)+(i===3&&proof===x.proof.answer?10:0));
 }
 export async function loadIssue(requested,fetchData,now=new Date()){
- let items=[first],notice='';
+ let items=[first],notice='',bundle=null;
  try {
-  const all=await fetchData('issues/catalog.json');
+  // One same-origin request includes the catalog and most recent issue.
+  // Older builds or unavailable bundles still use the original archive.
+  let all;
+  try {
+   const candidate=await fetchData('issues/latest.json');
+   if(!Array.isArray(candidate?.catalog))throw Error('bad bundle');
+   bundle=candidate;all=candidate.catalog;
+  }catch{all=await fetchData('issues/catalog.json');}
   if(!Array.isArray(all))throw Error('bad catalog');
   const days=new Set();
   const other=all.filter(e=>{
@@ -53,7 +60,7 @@ export async function loadIssue(requested,fetchData,now=new Date()){
  let i=target>=0?target:items.length-1,attempts=0;
  while(i>0&&attempts++<3){
   try{
-   const raw=await fetchData('issues/'+items[i].date+'.json');
+   const raw=bundle?.issue?.date===items[i].date ? bundle.issue : await fetchData('issues/'+items[i].date+'.json');
    if(!validIssue(raw,items[i].date,now)||raw.title.join('')!==items[i].title)throw Error('mismatch');
    return {issue:cleanValues(raw),items,i,notice};
   }catch{i--;notice='所选期刊暂不可用，已回到之前的期刊。'}

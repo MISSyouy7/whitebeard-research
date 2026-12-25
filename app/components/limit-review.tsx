@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { MarketData, LimitStock } from '../../lib/market-types';
 import { SectionTitle } from './site-chrome';
@@ -25,6 +25,18 @@ export function LimitSection({ data, loading, refresh, requestedDate, setRequest
   const [dateError, setDateError] = useState('');
   const [announcement, setAnnouncement] = useState('');
   const pool = data?.limitUp;
+  useEffect(() => {
+    function applyLink() {
+      const filter = window.location.hash.slice(1);
+      if (!['all', 'first-board', 'consecutive', 'highest'].includes(filter)) return;
+      setTab(filter === 'first-board' ? '首板' : filter === 'consecutive' ? '连板' : '全部');
+      setBoardLevel(filter === 'highest' ? pool?.summary?.highest ?? null : null);
+      setIndustry('全部行业'); setQuery(''); setVisible(8);
+    }
+    applyLink(); window.addEventListener('hashchange', applyLink);
+    return () => window.removeEventListener('hashchange', applyLink);
+  }, [pool?.summary?.highest]);
+
   const stocks = (pool?.stocks || []).filter(stock => (boardLevel === null || stock.boards === boardLevel) && (tab === '全部' || (tab === '首板' ? stock.boards === 1 : stock.boards > 1)) && (industry === '全部行业' || stock.industry === industry) && `${stock.name} ${stock.code}`.toLowerCase().includes(query.trim().toLowerCase())).sort((a, b) => sort === 'time' ? (a.firstSeal || '99').localeCompare(b.firstSeal || '99') : b.boards - a.boards || (b.sealAmount || 0) - (a.sealAmount || 0));
   const hasFilters = tab !== '全部' || boardLevel !== null || industry !== '全部行业' || !!query;
   const reset = () => { setTab('全部'); setBoardLevel(null); setIndustry('全部行业'); setQuery(''); setVisible(8); setAnnouncement(''); };

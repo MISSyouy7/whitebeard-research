@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -14,45 +14,23 @@ function NavIcon({ type }: { type: Section }) {
 
 export function SiteNavigation() {
   const pathname = usePathname();
-  const [section, setSection] = useState<Section>('home');
-  const researchPage = pathname?.includes('/research');
-  const active = researchPage ? 'research' : section;
-
-  useEffect(() => {
-    if (researchPage) return;
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        let current: Section = 'home';
-        for (const id of ['news', 'limit-up', 'research', 'about'] as Section[]) {
-          const element = document.getElementById(id);
-          if (element && element.getBoundingClientRect().top < window.innerHeight * 0.38) current = id;
-        }
-        setSection(current);
-      });
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
-  }, [pathname, researchPage]);
+  const active: Section = pathname?.includes('/research') ? 'research' : pathname?.includes('/news') ? 'news' : pathname?.includes('/limit-up') || pathname?.includes('/overview') ? 'limit-up' : 'home';
 
   // Static game entry, outside the Next.js router.
   const industryHref = `${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ''}/industry/`;
-  const desktop = [{ id: 'news', name: '热点新闻', href: '/#news' }, { id: 'limit-up', name: '涨停复盘', href: '/#limit-up' }, { id: 'research', name: '研究洞察', href: '/research/' }];
+  const desktop = [{ id: 'news', name: '热点新闻', href: '/news/' }, { id: 'limit-up', name: '涨停复盘', href: '/limit-up/' }, { id: 'research', name: '研究洞察', href: '/research/' }];
   const mobile = [
-    { id: 'home', name: '首页', href: '/#top' },
-    { id: 'news', name: '快讯', href: '/#news' },
+    { id: 'home', name: '首页', href: '/' },
+    { id: 'news', name: '快讯', href: '/news/' },
     { id: 'industry', name: '推演', href: industryHref },
-    { id: 'limit-up', name: '复盘', href: '/#limit-up' },
+    { id: 'limit-up', name: '复盘', href: '/limit-up/' },
     { id: 'research', name: '研究', href: '/research/' },
   ] as const;
   return <>
     <nav className="lj-desktop-nav" aria-label="主导航">
       <a className="lj-industry-nav" href={industryHref}>产业推演</a>
-      {desktop.map(item => <Link key={item.id} href={item.href} aria-current={active === item.id ? 'location' : undefined}>{item.name}</Link>)}
-      <Link href="/#about" aria-current={active === 'about' ? 'location' : undefined}>关于路见</Link>
+      {desktop.map(item => <Link prefetch={false} key={item.id} href={item.href} aria-current={active === item.id ? 'location' : undefined}>{item.name}</Link>)}
+      <Link href="/#about" prefetch={false}>关于路见</Link>
     </nav>
     <nav className="lj-mobile-nav" aria-label="手机快捷导航">
       {mobile.map(item => item.id === 'industry' ? (
@@ -64,7 +42,7 @@ export function SiteNavigation() {
           <span>{item.name}</span>
         </a>
       ) : (
-        <Link key={item.id} href={item.href} aria-current={active === item.id ? 'location' : undefined}>
+        <Link prefetch={false} key={item.id} href={item.href} aria-current={active === item.id ? 'location' : undefined}>
           <NavIcon type={item.id} /><span>{item.name}</span>
         </Link>
       ))}

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { MarketData } from "../../lib/market-types";
 import latestIssue from "../../lib/industry-latest.json";
@@ -7,13 +6,13 @@ import { feedIsOld } from "./market-ui";
 const destinations = [
   {
     number: "01",
-    href: "#news",
+    href: "/news/",
     title: "热点快讯",
     description: "追踪市场正在发生的事",
   },
   {
     number: "02",
-    href: "#limit-up",
+    href: "/limit-up/",
     title: "涨停复盘",
     description: "看连板梯队与行业分布",
   },
@@ -54,14 +53,7 @@ export function GlassHero({
   return (
     <section className="lj-glass-hero lj-wrap" aria-labelledby="hero-title">
       <div className="lj-glass-hero-art" aria-hidden="true">
-        <Image
-          src="/brand/palace-snow-background.png"
-          alt=""
-          width={1536}
-          height={1024}
-          priority
-          unoptimized
-        />
+        
       </div>
       <div className="lj-glass-hero-copy">
         <span className="lj-kicker">路见资本 · 独立研究</span>
@@ -92,7 +84,7 @@ export function GlassHero({
             </span>
           </a>
           {destinations.map((item) => (
-            <Link
+            <Link prefetch={false}
               className="lj-hero-destination"
               href={item.href}
               key={item.href}
@@ -110,19 +102,11 @@ export function GlassHero({
         </nav>
       </div>
       <div className="lj-hero-visual">
-        <Image
-          className="lj-hero-orb"
-          src="/brand/palace-red-orb.png"
-          alt=""
-          width={1254}
-          height={1254}
-          unoptimized
-          aria-hidden="true"
-        />
+        <div className="lj-hero-orb lj-lite-orb" aria-hidden="true" />
         <aside className="lj-hero-chart" aria-label="市场结构速览">
           <div className="lj-hero-chart-heading">
             <span>涨停结构</span>
-            <a href="#overview">查看详情 ↗</a>
+            <a href="/overview/">查看详情 ↗</a>
           </div>
           <p className="lj-hero-chart-date">
             {pool?.tradeDate
@@ -177,7 +161,7 @@ export function GlassHero({
               <p>连接恢复后展示连板结构</p>
             </div>
           )}
-          <a className="lj-hero-chart-link" href="#overview">
+          <a className="lj-hero-chart-link" href="/overview/">
             进入市场总览 →
           </a>
         </aside>

@@ -94,7 +94,7 @@ export function SiteSearch() {
           <ul>
             {["AI", "具身智能", "科技周刊"].map((topic) => (
               <li key={topic}>
-                <Link
+                <Link prefetch={false}
                   href={`/research/?q=${encodeURIComponent(topic)}`}
                   onClick={() => dialog.current?.close()}
                 >
@@ -107,7 +107,7 @@ export function SiteSearch() {
           </ul>
           <div className="lj-search-dialog-foot">
             <span>输入关键词查找研究 · 按退出键关闭</span>
-            <Link
+            <Link prefetch={false}
               href={`/research/${query ? `?q=${encodeURIComponent(query)}` : ""}`}
               onClick={() => dialog.current?.close()}
             >

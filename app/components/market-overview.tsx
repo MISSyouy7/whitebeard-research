@@ -4,6 +4,8 @@ import { useState } from "react";
 import type { MarketData } from "../../lib/market-types";
 import { FeedState, feedIsOld, stamp } from "./market-ui";
 import { Watchlist } from "./watchlist";
+import { MarketSummary } from "./market-summary";
+import Link from "next/link";
 
 export function MarketOverview({
   data,
@@ -31,12 +33,6 @@ export function MarketOverview({
   const maximum = Math.max(1, ...entries.map((item) => item.value));
   const scale = Math.max(4, Math.ceil(maximum / 4) * 4);
   const selectedItem = entries.find((item) => item.label === selected);
-  const stats = [
-    ["涨停家数", pool?.summary?.total, "只", "股池内个股数量"],
-    ["首板", pool?.summary?.firstBoard, "只", "连续涨停第一天"],
-    ["连板家数", pool?.summary?.consecutive, "只", "连续涨停超过一天"],
-    ["最高连板", pool?.summary?.highest, "板", "股池内最高高度"],
-  ] as const;
   const stale =
     !!pool?.fetchedAt &&
     (pool.status === "stale" ||
@@ -63,18 +59,7 @@ export function MarketOverview({
       </div>
       <div className="lj-workspace-grid">
         <div className="lj-overview-main">
-          <div className="lj-market-cards">
-            {stats.map(([label, value, unit, hint]) => (
-              <div key={label}>
-                <span>{label}</span>
-                <strong>
-                  {value ?? "—"}
-                  <small>{value === undefined ? "" : unit}</small>
-                </strong>
-                <small>{value === undefined ? "等待数据连接" : hint}</small>
-              </div>
-            ))}
-          </div>
+          <MarketSummary data={data} />
           <div className="lj-chart-panel">
             <div className="lj-chart-toolbar">
               <div className="lj-chart-symbol" aria-hidden="true">
@@ -113,7 +98,7 @@ export function MarketOverview({
                   {label}
                 </button>
               ))}
-              <a href="#limit-up">查看个股明细 ↗</a>
+              <Link prefetch={false} href="/limit-up/">查看个股明细 ↗</Link>
             </div>
             {pool?.summary && entries.length ? (
               <div className="lj-chart-body">

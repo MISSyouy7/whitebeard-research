@@ -119,9 +119,9 @@ export function Watchlist({ pool }: { pool?: MarketData["limitUp"] }) {
         <h2 id="watchlist-title">
           我的自选 <span>{list.length}</span>
         </h2>
-        <a href="#limit-up" aria-label="从涨停股池添加自选">
+        <Link prefetch={false} href="/limit-up/" aria-label="从涨停股池添加自选">
           ＋
-        </a>
+        </Link>
       </div>
       {list.length ? (
         <>
@@ -182,9 +182,9 @@ export function Watchlist({ pool }: { pool?: MarketData["limitUp"] }) {
             <br />
             把研究线索放在手边。
           </p>
-          <a className="lj-button lj-button-outline" href="#limit-up">
+          <Link prefetch={false} className="lj-button lj-button-outline" href="/limit-up/">
             添加自选 <span aria-hidden="true">＋</span>
-          </a>
+          </Link>
         </div>
       )}
       <p className="lj-watchlist-foot">保存在当前浏览器 · 最多30只</p>

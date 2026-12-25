@@ -1,4 +1,4 @@
-import {loadIssue,clean,issueScore} from './editions.js';
+import {loadIssue,clean,issueScore} from './editions.js?v=4';
 (async () => {
 "use strict";
 const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal');
@@ -33,7 +33,7 @@ async function fetchData(path) {
  const controller=new AbortController();
  const id=setTimeout(()=>controller.abort(),4500);
  try {
-  const r=await fetch(path,{cache:'no-store',signal:controller.signal});
+  const r=await fetch(path,{cache:path.endsWith('latest.json')?'no-cache':'default',signal:controller.signal});
   if(!r.ok) throw Error('Archive unavailable');
   return await r.json();
  }finally{clearTimeout(id)}
@@ -128,9 +128,9 @@ function segs(){return '<div class="steps" aria-hidden="true">'+chapter.map((c,i
 function route(){
  return '<div class="row routeHeader"><h2>'+icon('route')+'推演路线</h2><div class="mini"><span class="count">'+pack()+' / 4</span>'+segs()+'</div></div><div class="stages">'+chapter.map((c,i)=>{
  const locked=i>pack(),done=i<pack();
- return '<button data-act="chapter" data-i="'+i+'" class="stage '+(done?'unlocked':locked?(i===3?'terminal':''):'current')+'" aria-label="'+c.name+(locked?'，查看预告':done?'，回看本关':'，开始本关')+'"><img src="stage'+i+'.webp" alt="" class="stagePic"><span class="stageTop"><span class="stageLabel">'+(i===3?'最终关':'第 0'+(i+1)+' 关')+'</span>'+(locked?icon('lock'):done?'<span class="checktag">'+icon('check')+'</span>':'<span class="pulse"></span>')+'</span><span><span class="stageTitle">'+c.name+'</span><span class="sFoot">'+c.sub+'</span></span></button>'}).join('')+'</div>';
+ return '<button data-act="chapter" data-i="'+i+'" class="stage '+(done?'unlocked':locked?(i===3?'terminal':''):'current')+'" aria-label="'+c.name+(locked?'，查看预告':done?'，回看本关':'，开始本关')+'"><img src="stage'+i+'.webp" alt="" class="stagePic" loading="lazy" decoding="async"><span class="stageTop"><span class="stageLabel">'+(i===3?'最终关':'第 0'+(i+1)+' 关')+'</span>'+(locked?icon('lock'):done?'<span class="checktag">'+icon('check')+'</span>':'<span class="pulse"></span>')+'</span><span><span class="stageTitle">'+c.name+'</span><span class="sFoot">'+c.sub+'</span></span></button>'}).join('')+'</div>';
 }
-function motes(){return '<div aria-hidden="true" class="motes">'+Array.from({length:15},(_,i)=>'<b style="left:'+(50+(i*5.3)%13)+'%;top:'+(56+(i*11.6)%23)+'%;animation-delay:-'+(i*.652).toFixed(2)+'s"></b>').join('')+'</div>'}
+function motes(){return '<div aria-hidden="true" class="motes">'+Array.from({length:window.matchMedia("(max-width: 780px)").matches?0:15},(_,i)=>'<b style="left:'+(50+(i*5.3)%13)+'%;top:'+(56+(i*11.6)%23)+'%;animation-delay:-'+(i*.652).toFixed(2)+'s"></b>').join('')+'</div>'}
 function home(){
  screen='home';selected=-1;
  paint('<div class="hero"><div class="art">'+motes()+'</div><div class="heroCopy">'+

@@ -2,8 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#060f1c"><meta name="description" content="在路见资本的中国 A 股产业地图按省市、行业、股票简称或代码查找沪深北上市公司，查看公司资料和区域产业专题。">
-<title>中国 A 股产业地图 · 路见资本</title>
+<meta name="theme-color" content="#060f1c"><meta name="description" content="路见资本「A股版图」收录沪深北上市公司。按城市、行业、股票简称或代码查找公司，探索各地产业分布。">
+<title>A股版图 · 路见资本</title>
+<meta property="og:title" content="A股版图 · 路见资本">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDQgNDQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iIzM2ZjFjYSIgZD0iTTIgMzdWMjRsOC01djE4em0xMiAwVjE1bDgtNXYyN3ptMTIgMFY2bDgtNXYzNnoiLz48cGF0aCBmaWxsPSIjMGExMzIwIiBkPSJNMCAzNCAxNCAyMmw3IDVMMzcgOXY4TDIyIDM0bC04LTVMMCA0MXoiLz48cGF0aCBmaWxsPSIjMmFhYmFmIiBkPSJtMjMgMzcgMTctMTl2OUwzMSAzN3oiLz48L3N2Zz4K"><style>*{box-sizing:border-box}
 :root{color-scheme:dark;--mint:#5aefcd;--light:#e7f4fa;--muted:#90aabd;--line:rgba(137,190,229,.16);--card:#0c1b2b;--back:#060f1c;--lightblue:#8ac2e5;--gold:#ffca79;--top:72px;--space:clamp(16px,2.05vw,38px);--panel:clamp(332px,26.4vw,434px);font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 body{margin:0;color:var(--light);background:var(--back);height:100vh;height:100dvh;overflow:hidden;-webkit-font-smoothing:antialiased}
@@ -313,7 +314,7 @@ body:not(.cn) nav:before{left:71.4%}
 </head>
 <body>
 <header>
-  <a class="identity" href="../" title="返回路见资本官网" aria-label="返回路见资本官网"><svg class="home-back" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 5 10l7 7"/></svg><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDQgNDQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iIzM2ZjFjYSIgZD0iTTIgMzdWMjRsOC01djE4em0xMiAwVjE1bDgtNXYyN3ptMTIgMFY2bDgtNXYzNnoiLz48cGF0aCBmaWxsPSIjMGExMzIwIiBkPSJNMCAzNCAxNCAyMmw3IDVMMzcgOXY4TDIyIDM0bC04LTVMMCA0MXoiLz48cGF0aCBmaWxsPSIjMmFhYmFmIiBkPSJtMjMgMzcgMTctMTl2OUwzMSAzN3oiLz48L3N2Zz4K" alt=""><strong>路见资本</strong><i></i><span>产业地图</span><span class="home-label">返回官网</span></a>
+  <a class="identity" href="../" title="返回路见资本官网" aria-label="返回路见资本官网"><svg class="home-back" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 5 10l7 7"/></svg><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDQgNDQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iIzM2ZjFjYSIgZD0iTTIgMzdWMjRsOC01djE4em0xMiAwVjE1bDgtNXYyN3ptMTIgMFY2bDgtNXYzNnoiLz48cGF0aCBmaWxsPSIjMGExMzIwIiBkPSJNMCAzNCAxNCAyMmw3IDVMMzcgOXY4TDIyIDM0bC04LTVMMCA0MXoiLz48cGF0aCBmaWxsPSIjMmFhYmFmIiBkPSJtMjMgMzcgMTctMTl2OUwzMSAzN3oiLz48L3N2Zz4K" alt=""><strong>路见资本</strong><i></i><span>A股版图</span><span class="home-label">返回官网</span></a>
 
 <nav aria-label="地图模式">
  <button id="cnHome" aria-pressed="true" title="回到全国"><i data-i="map"></i>全国地图</button>
@@ -327,7 +328,7 @@ body:not(.cn) nav:before{left:71.4%}
 
 <div class="intro">
 <div id="crumbs"></div>
-<button id="areaMenu" title="按地区选择"><h1>中国 A 股地图</h1><i data-i="down"></i></button>
+<button id="areaMenu" title="按地区选择"><h1>A股版图</h1><i data-i="down"></i></button>
 <div id="stats"></div>
 </div>
 <div class="layers" id="filters" role="group" aria-label="筛选行业"></div>
@@ -343,7 +344,7 @@ body:not(.cn) nav:before{left:71.4%}
 </main>
 <dialog id="modal" aria-labelledby="mtitle"><div class="dhead"><h2 id="mtitle"></h2><button id="close" aria-label="关闭"><i data-i="close"></i></button></div><div id="modbody"></div></dialog>
 <template id="oldview"><header>
-  <a class="identity" href="../" title="返回路见资本官网" aria-label="返回路见资本官网"><svg class="home-back" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 5 10l7 7"/></svg><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDQgNDQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iIzM2ZjFjYSIgZD0iTTIgMzdWMjRsOC01djE4em0xMiAwVjE1bDgtNXYyN3ptMTIgMFY2bDgtNXYzNnoiLz48cGF0aCBmaWxsPSIjMGExMzIwIiBkPSJNMCAzNCAxNCAyMmw3IDVMMzcgOXY4TDIyIDM0bC04LTVMMCA0MXoiLz48cGF0aCBmaWxsPSIjMmFhYmFmIiBkPSJtMjMgMzcgMTctMTl2OUwzMSAzN3oiLz48L3N2Zz4K" alt=""><strong>路见资本</strong><i></i><span>产业地图</span><span class="home-label">返回官网</span></a>
+  <a class="identity" href="../" title="返回路见资本官网" aria-label="返回路见资本官网"><svg class="home-back" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 5 10l7 7"/></svg><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDQgNDQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iIzM2ZjFjYSIgZD0iTTIgMzdWMjRsOC01djE4em0xMiAwVjE1bDgtNXYyN3ptMTIgMFY2bDgtNXYzNnoiLz48cGF0aCBmaWxsPSIjMGExMzIwIiBkPSJNMCAzNCAxNCAyMmw3IDVMMzcgOXY4TDIyIDM0bC04LTVMMCA0MXoiLz48cGF0aCBmaWxsPSIjMmFhYmFmIiBkPSJtMjMgMzcgMTctMTl2OUwzMSAzN3oiLz48L3N2Zz4K" alt=""><strong>路见资本</strong><i></i><span>A股版图</span><span class="home-label">返回官网</span></a>
   <nav aria-label="切换城市或省区"><button id="homemap">全国</button><button data-region="sh" aria-pressed="true">上海</button><button data-region="hz" aria-pressed="false">杭州</button><button data-region="su" aria-pressed="false">苏州</button><button data-region="sz" aria-pressed="false">深圳</button><button data-region="sc" aria-pressed="false">四川</button><button data-region="nm" aria-pressed="false">内蒙古</button></nav>
   <div class="tools"><button id="search" title="搜索全国（/）" aria-label="搜索"><i data-i="search"></i><span>全国公司、代码或城市</span><kbd>/</kbd></button><button id="about" aria-label="地图说明与数据来源" title="地图说明与数据来源"><i data-i="info"></i></button></div>
 </header>
@@ -1064,7 +1065,7 @@ const atlasUI=isLegacy?null:(()=>{
  const date='2026.12.25'
  let area=rootArea,company=null,industry='',tab='province',page=60,expanded=false,timer
  const map=buildMap(g=>navigate(g.id))
- const fullLabel=g=>g===rootArea?'中国 A 股地图':(g.name.length>8?g.n:g.name)
+ const fullLabel=g=>g===rootArea?'A股版图':(g.name.length>8?g.n:g.name)
  const themeList=[
   ['sh/浦东新区/semi','上海','张江的晶圆制造与设备'],['hz/滨江区/factory','杭州','视觉检测进入自动化生产线'],['su/苏州工业园区/semi','苏州','从芯片设计到封装测试'],['sz/南山区/factory','深圳','激光加工与工业控制'],['sc/成都/rare','四川','从稀土矿到永磁材料'],['nm/乌兰察布/ai','内蒙古','电力、散热与算力集群']
  ]

@@ -6,9 +6,9 @@ import { usePathname } from 'next/navigation';
 
 type Section = 'home' | 'news' | 'limit-up' | 'research' | 'about';
 
-function NavIcon({ type }: { type: Section }) {
+function NavIcon({ type }: { type: Section | 'map' }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-    {type === 'home' ? <><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7" /></> : type === 'news' ? <><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h3M14 15h2M8 18h3M14 18h2" /></> : type === 'limit-up' ? <><path d="M4 3v17h17M8 16v-5M13 16V6M18 16V9" /></> : <><path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v15M6 8h3M15 8h3M6 12h3M15 12h3" /></>}
+    {type === 'home' ? <><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7" /></> : type === 'news' ? <><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h3M14 15h2M8 18h3M14 18h2" /></> : type === 'limit-up' ? <><path d="M4 3v17h17M8 16v-5M13 16V6M18 16V9" /></> : type === 'map' ? <><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16" strokeLinejoin="round" /></> : <><path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v15M6 8h3M15 8h3M6 12h3M15 12h3" /></>}
   </svg>;
 }
 
@@ -18,13 +18,14 @@ export function SiteNavigation() {
 
   // Static game entry, outside the Next.js router.
   const industryHref = `${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ''}/industry/`;
+  const mapHref = `${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ''}/map/`;
   const desktop = [{ id: 'limit-up', name: '涨停复盘', href: '/limit-up/' }, { id: 'news', name: '热点快讯', href: '/news/' }];
   const mobile = [
     { id: 'home', name: '首页', href: '/' },
-    { id: 'limit-up', name: '复盘', href: '/limit-up/' },
+    { id: 'limit-up', name: '涨停', href: '/limit-up/' },
     { id: 'news', name: '快讯', href: '/news/' },
     { id: 'industry', name: '推演', href: industryHref },
-    { id: 'research', name: '研究', href: '/research/' },
+    { id: 'map', name: '地图', href: mapHref },
   ] as const;
   return <>
     <nav className="lj-desktop-nav" aria-label="主导航">
@@ -42,6 +43,8 @@ export function SiteNavigation() {
           </svg>
           <span>{item.name}</span>
         </a>
+      ) : item.id === 'map' ? (
+        <a key={item.id} href={item.href} aria-label="A股版图"><NavIcon type="map" /><span>{item.name}</span></a>
       ) : (
         <Link prefetch={false} key={item.id} href={item.href} aria-current={active === item.id ? 'location' : undefined}>
           <NavIcon type={item.id} /><span>{item.name}</span>

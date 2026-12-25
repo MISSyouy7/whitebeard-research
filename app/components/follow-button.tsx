@@ -6,6 +6,63 @@ import { CopyAccount } from './navigation';
 
 const qrImage = `${process.env.NEXT_PUBLIC_PAGES_BASE_PATH || ''}/brand/wechat-follow.jpg`;
 
+function ShareButton() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [url, setUrl] = useState('');
+  const [feedback, setFeedback] = useState('');
+
+  async function sharePage() {
+    // Share the public page, not private query parameters or browser state.
+    const pageUrl = new URL(window.location.pathname + window.location.hash, window.location.origin).href;
+    const data = { title: document.title || '路见资本', url: pageUrl };
+    if (typeof navigator.share === 'function') {
+      try {
+        if (!navigator.canShare || navigator.canShare(data)) {
+          await navigator.share(data);
+          return;
+        }
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+      }
+    }
+    setUrl(pageUrl);
+    setFeedback('');
+    dialog.current?.showModal();
+  }
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setFeedback('链接已复制，发送给朋友即可。');
+    } catch {
+      setFeedback('请长按或选中上方链接，手动复制。');
+    }
+  }
+
+  return <>
+    <button ref={trigger} type="button" className="lj-share-button" onClick={sharePage} aria-label="分享当前网页">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+      分享
+    </button>
+    <dialog ref={dialog} className="lj-follow-dialog" aria-labelledby="share-title" onClose={() => trigger.current?.focus()} onClick={event => {
+      if (event.target === event.currentTarget) dialog.current?.close();
+    }}>
+      <div className="lj-follow-dialog-inner">
+        <div className="lj-follow-dialog-heading">
+          <span className="lj-kicker">将研究分享给朋友</span>
+          <button type="button" aria-label="关闭分享" onClick={() => dialog.current?.close()}>×</button>
+        </div>
+        <h2 id="share-title">分享路见资本</h2>
+        <p className="lj-follow-intro">复制链接发送给朋友。在微信内，也可点击右上角菜单，选择发送给朋友或分享到朋友圈。</p>
+        <input className="lj-share-url" aria-label="分享链接" readOnly value={url} onFocus={event => event.currentTarget.select()} />
+        <button className="lj-nav-cta lj-share-copy" type="button" onClick={copyLink}>复制链接</button>
+        <p className="lj-follow-instructions" role="status">{feedback}</p>
+      </div>
+    </dialog>
+  </>;
+}
+
 export function FollowButton() {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -19,12 +76,13 @@ export function FollowButton() {
     return () => { document.body.style.overflow = previous; };
   }, [open]);
 
-  return <>
+  return <div className="lj-header-actions">
     <button ref={trigger} type="button" className="lj-nav-cta" aria-haspopup="dialog" onClick={() => {
       setImageFailed(false);
       dialog.current?.showModal();
       setOpen(true);
     }}>关注路见 <span aria-hidden="true">↗</span></button>
+    <ShareButton />
     <dialog ref={dialog} className="lj-follow-dialog" aria-labelledby="follow-title" aria-describedby="follow-instructions" onClose={() => {
       setOpen(false);
       trigger.current?.focus();
@@ -66,5 +124,5 @@ export function FollowButton() {
         </div>
       </div>
     </dialog>
-  </>;
+  </div>;
 }

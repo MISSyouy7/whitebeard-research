@@ -18,18 +18,19 @@ export function SiteNavigation() {
 
   // Static game entry, outside the Next.js router.
   const industryHref = `${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ''}/industry/`;
-  const desktop = [{ id: 'news', name: '热点新闻', href: '/news/' }, { id: 'limit-up', name: '涨停复盘', href: '/limit-up/' }, { id: 'research', name: '研究洞察', href: '/research/' }];
+  const desktop = [{ id: 'limit-up', name: '涨停复盘', href: '/limit-up/' }, { id: 'news', name: '热点快讯', href: '/news/' }];
   const mobile = [
     { id: 'home', name: '首页', href: '/' },
+    { id: 'limit-up', name: '复盘', href: '/limit-up/' },
     { id: 'news', name: '快讯', href: '/news/' },
     { id: 'industry', name: '推演', href: industryHref },
-    { id: 'limit-up', name: '复盘', href: '/limit-up/' },
     { id: 'research', name: '研究', href: '/research/' },
   ] as const;
   return <>
     <nav className="lj-desktop-nav" aria-label="主导航">
-      <a className="lj-industry-nav" href={industryHref}>产业推演</a>
       {desktop.map(item => <Link prefetch={false} key={item.id} href={item.href} aria-current={active === item.id ? 'location' : undefined}>{item.name}</Link>)}
+      <a className="lj-industry-nav" href={industryHref}>产业推演</a>
+      <Link prefetch={false} href="/research/" aria-current={active === "research" ? "location" : undefined}>研究洞察</Link>
       <Link href="/#about" prefetch={false}>关于路见</Link>
     </nav>
     <nav className="lj-mobile-nav" aria-label="手机快捷导航">

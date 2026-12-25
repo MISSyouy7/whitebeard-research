@@ -4485,3 +4485,50 @@
   .lj-site .lj-about{content-visibility:auto;contain-intrinsic-size:auto 180px}
   .lj-site .lj-stock-card{content-visibility:auto;contain-intrinsic-size:auto 170px}
 }
+
+/* Entry-first dashboard: review, news, simulation and research. */
+.lj-portal { padding-block: 28px 22px; max-width: 1080px; }
+.lj-portal-heading { display:flex; align-items:end; justify-content:space-between; margin-bottom:20px; gap:10px; }
+.lj-site .lj-portal-heading h1 { margin:7px 0 0; font-size:clamp(28px,4vw,39px); line-height:1.2; font-weight:700; letter-spacing:1px; }
+.lj-portal-date { text-align:right; flex-shrink:0; font-size:14px; color:#25272e; }
+.lj-portal-date small { display:block; font-size:11px; color:#737984; margin-top:3px; }
+.lj-portal-panel { display:block; border:1px solid #d4dae4; border-radius:16px; background:#fff; padding:18px; margin-bottom:12px; color:#25272e; }
+.lj-portal-panel-head,.lj-portal-secondary-card { display:flex; align-items:center; gap:12px; min-height:44px; }
+.lj-site .lj-portal-panel-head { color:inherit; }
+.lj-portal-panel-head > div,.lj-portal-secondary-card > div { flex:1; min-width:0; }
+.lj-portal-index { border-radius:10px; background:#f0e5e5; color:#942f38; padding:9px 10px; font-size:13px; font-weight:700; min-width:36px; text-align:center; }
+.lj-portal-limit .lj-portal-index { background:#942f38; color:#fff; }
+.lj-site .lj-portal h2 { margin:0; font-size:19px; font-weight:700; line-height:1.4; }
+.lj-portal-panel p { margin:3px 0 0; font-size:12px; line-height:1.5; color:#626873; }
+.lj-portal-arrow { color:#942f38; font-size:19px; flex-shrink:0; }
+.lj-portal .lj-market-cards { margin:15px 0 8px; }
+.lj-portal .lj-market-cards > div { background:#f7f8fa; border-radius:10px; }
+.lj-portal-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:7px; font-size:11px; color:#757b86; }
+.lj-site .lj-portal-meta a { color:#942f38; font-weight:600; min-height:34px; display:inline-flex; align-items:center; }
+.lj-portal-headlines { list-style:none; padding:0; margin:10px 0 2px; }
+.lj-portal-headlines li { border-top:1px solid #edf0f3; }
+.lj-site .lj-portal-headlines a { display:flex; gap:9px; align-items:center; color:#25272e; font-size:13px; padding:11px 0; min-height:42px; }
+.lj-portal-headlines time { color:#717783; font-size:11px; flex-shrink:0; }
+.lj-portal-headlines span { flex:1; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.lj-portal-headlines b { font-weight:400; color:#942f38; }
+.lj-portal-secondary { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.lj-site .lj-portal-secondary-card { display:flex; margin-bottom:0; min-height:90px; color:#25272e; }
+.lj-site .lj-portal-panel-head:hover h2,.lj-site .lj-portal-secondary-card:hover h2{color:#942f38}
+@media(max-width:780px) {
+ .lj-portal { padding-block:16px 12px; }
+ .lj-portal-heading { margin-bottom:12px; }
+ .lj-portal-panel { padding:13px; border-radius:12px; margin-bottom:9px; }
+ .lj-portal .lj-market-cards { grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin:11px 0 3px; }
+ .lj-portal .lj-market-cards > div { padding:9px 6px; }
+ .lj-portal .lj-market-card-link > span { font-size:10px; }
+ .lj-portal .lj-market-cards strong { font-size:23px; }
+ .lj-portal .lj-market-cards > div:after { display:none; }
+ .lj-portal .lj-market-cards > div > a > small { display:none; }
+ .lj-portal-secondary { grid-template-columns:1fr; gap:9px; }
+ .lj-site .lj-portal-secondary-card { min-height:66px; }
+ .lj-site .lj-portal h2 { font-size:17px; }
+ .lj-portal-panel-head,.lj-portal-secondary-card { gap:9px; }
+ .lj-portal-headlines a { padding:8px 0; }
+ .lj-portal .lj-portal-meta a { min-height:30px; }
+ .lj-site #about { margin-top:4px; }
+}

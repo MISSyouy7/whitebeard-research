@@ -8,11 +8,11 @@ test('mobile shortcuts link to the static A-share map, while research remains av
   assert.deepEqual([...mobile.matchAll(/name: '([^']+)'/g)].map(m => m[1]), ['首页','涨停','快讯','推演','地图']);
   assert.ok(nav.includes('/map/`'));
   assert.ok(nav.includes('href="/research/"'));
-  assert.ok(nav.includes('aria-label="A股版图"'));
+  assert.ok(nav.includes('aria-label="A股地图"'));
   const industry = read('public/industry/index.html');
   const bottom = industry.match(/<nav class="industry-bottom-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
   assert.deepEqual([...bottom.matchAll(/<a[^>]+>([^<]+)<\/a>/g)].map(m => m[1]), ['首页','涨停','快讯','推演','地图']);
   assert.ok(bottom.includes('href="../map/"'));
   assert.ok(industry.includes('href="../research/"'));
-  assert.ok(read('public/map/index.html').includes('A股版图'));
+  assert.ok(read('public/map/index.html').includes('A股地图'));
 });

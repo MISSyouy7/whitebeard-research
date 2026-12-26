@@ -35,7 +35,7 @@ export function MarketDashboard() {
     <section className="lj-portal-secondary" aria-label="更多研究入口">
       <a className="lj-portal-panel lj-portal-secondary-card" href={`${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ''}/industry/`}><span className="lj-portal-index">03</span><div><h2>每日产业推演</h2><p>{latestIssue.date.slice(5).replace('-', '.')} · {latestIssue.title}</p></div><span className="lj-portal-arrow" aria-hidden="true">↗</span></a>
       <a className="lj-portal-panel lj-portal-secondary-card lj-portal-map" href={`${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ''}/map/`}>
-        <span className="lj-portal-index">04</span><div><h2>A股版图</h2><p>按城市、行业或代码查 A 股公司</p></div>
+        <span className="lj-portal-index">04</span><div><h2>A股地图</h2><p>按城市、行业或代码查 A 股公司</p></div>
         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15" /></svg>
       </a>
       <Link prefetch={false} className="lj-portal-panel lj-portal-secondary-card" href="/research/"><span className="lj-portal-index">05</span><div><h2>产业研究</h2><p>研究档案 · 科技周刊 · AI 前沿</p></div><span className="lj-portal-arrow" aria-hidden="true">↗</span></Link>

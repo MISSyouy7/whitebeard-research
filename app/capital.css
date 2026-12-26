@@ -4533,3 +4533,50 @@
  .lj-portal .lj-portal-meta a { min-height:30px; }
  .lj-site #about { margin-top:4px; }
 }
+
+/* Lightweight cross-links between market review, company profiles and archive. */
+.lj-site a.lj-company-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  width: max-content;
+  max-width: 100%;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--lj-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lj-company-link span { text-decoration: none; }
+.lj-company-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-bottom: 5px;
+}
+.lj-company-actions .lj-company-link { min-height: 44px; }
+.lj-watchlist li a.lj-company-link { min-height: 36px; }
+@media (max-width: 767px) {
+  .lj-watchlist li a.lj-company-link { min-height: 44px; }
+}
+.lj-company-unavailable {
+  display: inline-block;
+  padding: 9px 0;
+  font-size: 12px;
+  color: var(--lj-muted);
+}
+.lj-search-company-match {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--lj-line);
+  border-radius: 8px;
+  color: var(--lj-muted);
+  font-size: 12px;
+}
+.lj-search-company-match a.lj-company-link { min-height: 44px; }

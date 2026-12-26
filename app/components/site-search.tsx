@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { CompanyProfileLink } from "./company-links";
+import { hasCompanyProfile } from "../../lib/company-links.mjs";
 
 export function SiteSearch() {
   const router = useRouter();
@@ -90,6 +92,7 @@ export function SiteSearch() {
               搜索
             </button>
           </form>
+          {hasCompanyProfile(query.trim()) && <div className="lj-search-company-match"><span>按股票代码直达</span><CompanyProfileLink code={query.trim()} name={query.trim()} /></div>}
           <p>研究方向</p>
           <ul>
             {["AI", "具身智能", "科技周刊"].map((topic) => (

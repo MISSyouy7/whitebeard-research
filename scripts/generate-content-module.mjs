@@ -20,3 +20,6 @@ fs.writeFileSync(path.join(root, "lib", "generated-content.ts"), output);
 
 // Commercial stories use an independent, date-indexed static archive.
 await import("./prepare-industry.mjs");
+
+// The profile links use the existing atlas stock IDs, excluding unlisted codes.
+await import("./generate-company-code-index.mjs");

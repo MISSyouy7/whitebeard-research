@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import type { LimitStock, MarketData } from "../../lib/market-types";
 import { change } from "./market-ui";
+import { CompanyProfileLink } from "./company-links";
 
 const KEY = "lujian:watchlist:v1";
 const EVENT = "lujian:watchlist-changed";
@@ -152,6 +153,7 @@ export function Watchlist({ pool }: { pool?: MarketData["limitUp"] }) {
                         <small>{saved.code}</small>
                       </span>
                     )}
+                    <CompanyProfileLink code={saved.code} name={saved.name} />
                   </div>
                   <span
                     className={current ? "lj-rise" : "lj-watch-unavailable"}

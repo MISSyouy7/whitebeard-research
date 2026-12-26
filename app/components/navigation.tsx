@@ -44,7 +44,7 @@ export function SiteNavigation() {
           <span>{item.name}</span>
         </a>
       ) : item.id === 'map' ? (
-        <a key={item.id} href={item.href} aria-label="A股版图"><NavIcon type="map" /><span>{item.name}</span></a>
+        <a key={item.id} href={item.href} aria-label="A股地图"><NavIcon type="map" /><span>{item.name}</span></a>
       ) : (
         <Link prefetch={false} key={item.id} href={item.href} aria-current={active === item.id ? 'location' : undefined}>
           <NavIcon type={item.id} /><span>{item.name}</span>

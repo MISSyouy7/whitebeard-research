@@ -46,7 +46,7 @@ export function LimitSection({ data, loading, refresh, requestedDate, setRequest
 
   return <section className="lj-limit-section" id="limit-up" aria-labelledby="limit-title"><div className="lj-wrap">
     <SectionTitle index="02" eyebrow="每日观察" title="涨停复盘" id="limit-title"><div className="lj-limit-controls"><FeedState status={pool?.status} at={pool?.fetchedAt} mode={data?.mode} loading={loading} /><button className="lj-refresh" onClick={refresh} disabled={loading} aria-label="刷新涨停复盘">↻ 刷新</button></div></SectionTitle>
-    <div className="lj-review-dateline"><div><span>数据对应日期</span><strong>{pool?.tradeDate || requestedDate || '待获取'}</strong>{pool?.tradeDate && <small>{pool.tradeDate === today ? '当日股池 · 盘中会变化' : '历史交易日 · 非今日行情'}</small>}</div>
+    <div className="lj-review-dateline"><div><span>数据对应日期</span><strong>{pool?.tradeDate || requestedDate || '待获取'}</strong>{pool?.tradeDate && <small>{pool.tradeDate === today ? '当日股池 · 盘中会变化' : requestedDate ? '历史交易日 · 非今日行情' : '最近可用交易日 · 非今日行情'}</small>}</div>
       {!snapshotMode && <label className="lj-date-picker"><span>切换日期</span><input aria-label="涨停复盘日期" aria-describedby={dateError ? 'date-error' : undefined} aria-invalid={!!dateError} type="date" min={minDate} max={today} value={requestedDate || pool?.tradeDate || ''} onChange={event => {
         if (!event.currentTarget.validity.valid) { setDateError('请选择最近30天内的日期'); return; }
         setDateError(''); reset(); setRequestedDate(event.target.value);
@@ -54,7 +54,7 @@ export function LimitSection({ data, loading, refresh, requestedDate, setRequest
       {requestedDate && <button className="lj-inline-button" onClick={() => { reset(); setDateError(''); setRequestedDate(''); }}>返回最近可用日</button>}
     </div>
     {dateError && <p id="date-error" className="lj-data-notice" role="alert">{dateError}</p>}
-    {stale && <p className="lj-data-notice">更新暂不可用。当前保留 {stamp(pool.fetchedAt)} 获取的股池，请以该时间为准。</p>}
+    {stale && <p className="lj-data-notice">{pool.tradeDate && pool.tradeDate !== today && !requestedDate ? "当前保留最近可用交易日的股池。" : "最新更新暂不可用，当前保留上次获取的股池。"} 获取时间 {stamp(pool.fetchedAt)}，行情日期以页面标注为准。</p>}
     {pool?.summary ? <>
       <div className="lj-stat-grid">{stats.map(([label, value, unit]) => <div key={label}><span>{label}</span><strong>{value}<small>{unit}</small></strong></div>)}</div>
       <div className="lj-market-structure"><div><h3>连板梯队 <small>点击查看对应股票</small></h3><div className="lj-ladder">{pool.ladder.map(level => <button key={level.boards} aria-pressed={boardLevel === level.boards} onClick={() => { setBoardLevel(boardLevel === level.boards ? null : level.boards); setTab('全部'); setVisible(8); }}><b>{level.boards === 1 ? '首板' : `${level.boards}板`}</b><span style={{ width: `${Math.max(8, level.count / pool.summary!.total * 100)}%` }} /><strong>{level.count}<small>只</small></strong></button>)}</div></div>
@@ -78,7 +78,7 @@ export function LimitSection({ data, loading, refresh, requestedDate, setRequest
       </> : <div className="lj-pool-empty"><h3>没有匹配的股票</h3><p>当前条件已显示在上方，可单独移除，也可重置全部筛选。</p><button className="lj-button lj-button-outline" onClick={reset}>清除筛选</button></div>}
       <div className="lj-pool-bottom"><span>已展示 {Math.min(visible, stocks.length)} 只{pool.fetchedAt && ` · 获取于 ${stamp(pool.fetchedAt)}`}</span><div>{stocks.length > visible && <button className="lj-inline-button" onClick={() => setVisible(value => value + 20)}>再看 {Math.min(20, stocks.length - visible)} 只 ↓</button>}<button className="lj-inline-button" disabled={!stocks.length || !pool.tradeDate} onClick={() => { if (pool.tradeDate) { exportCSV(stocks, pool.tradeDate); setAnnouncement(`已生成 ${stocks.length} 条筛选结果的 CSV 文件`); } }}>导出筛选结果 ↓</button></div></div><p className="lj-export-feedback" role="status">{announcement}</p>
     </> : loading ? <LoadingRows label="正在获取涨停股池" /> : <div className="lj-pool-empty lj-pool-unavailable"><div><span className="lj-kicker">连板梯队 / 行业分布 / 个股筛选</span><h3>{pool?.status === 'empty' ? '所选日期暂无股池' : '涨停数据暂时不可用'}</h3><p>{pool?.status === 'empty' ? '可能处于休市日或数据尚未更新。可切换日期后重试。' : '连接恢复后，可查看连板梯队、行业分布与个股明细。'}</p></div><div className="lj-empty-actions"><button className="lj-button lj-button-outline" onClick={refresh}>重新连接 ↻</button><Link className="lj-text-link" href="/research/">先读历史研究 →</Link></div></div>}
-    <details className="lj-data-method"><summary>统计口径 <span aria-hidden="true">＋</span></summary><p>按当前公开涨停股池收录范围统计，不代表全市场。行业分类不等同于涨停原因。 连板与行业数量为该股池内统计，不据此推断资金流入或买卖机会。{snapshotMode ? '约每5分钟同步，可能延迟，以获取时间为准。' : '每60秒检查更新，盘中统计会变化。'}</p></details>
+    <details className="lj-data-method"><summary>统计口径 <span aria-hidden="true">＋</span></summary><p>按当前公开涨停股池收录范围统计，不代表全市场。行业分类不等同于涨停原因。 连板与行业数量为该股池内统计，不据此推断资金流入或买卖机会。{snapshotMode ? '后台计划定时同步，实际可能延迟，以交易日期和获取时间为准。' : '每60秒检查更新，盘中统计会变化。'}</p></details>
   </div></section>;
 }
 

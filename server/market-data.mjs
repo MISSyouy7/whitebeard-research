@@ -1,7 +1,8 @@
 import { fetchNewsNow } from './newsnow-feeds.mjs';
 
 // Public feeds. No cookies, account credentials, or private trading data are sent.
-export const NEWS_SOURCE = { name: '东方财富 · 7×24快讯', url: 'https://kuaixun.eastmoney.com/' };
+import { NEWS_SOURCE, normalizeNews } from '../lib/public-news.mjs';
+export { NEWS_SOURCE, normalizeNews };
 export const POOL_SOURCE = { name: '东方财富 · 涨停股池', url: 'https://quote.eastmoney.com/ztb/detail#type=ztgc' };
 export const POOL_SCOPE = '按公开涨停股池收录范围统计，不代表全市场。行业为来源行业分类，不等同于涨停原因。';
 const TTL = 60_000;
@@ -33,30 +34,6 @@ export function recentWeekdays(now = new Date()) {
   return days;
 }
 
-function safeNewsUrl(raw, code) {
-  try {
-    const url = new URL(raw);
-    if (url.protocol === 'https:' && (url.hostname === 'eastmoney.com' || url.hostname.endsWith('.eastmoney.com'))) return url.href;
-  } catch {}
-  return /^\d+$/.test(String(code)) ? `https://finance.eastmoney.com/a/${code}.html` : NEWS_SOURCE.url;
-}
-
-export function normalizeNews(payload, now = new Date()) {
-  const rows = payload?.data?.fastNewsList;
-  if (!Array.isArray(rows)) throw new Error('快讯数据结构异常');
-  const seen = new Set();
-  const items = rows.flatMap(row => {
-    const title = clean(row.title || row.summary).slice(0, 300);
-    const rawTime = String(row.showTime || row.updateTime || '');
-    const time = Date.parse(/(?:Z|[+-]\d{2}:?\d{2})$/.test(rawTime) ? rawTime : rawTime.replace(' ', 'T') + '+08:00');
-    const id = String(row.code || row.id || title);
-    if (!title || !Number.isFinite(time) || time > +now + 300_000 || seen.has(id)) return [];
-    seen.add(id);
-    return [{ id, title, summary: clean(row.summary).slice(0, 600), publishedAt: new Date(time).toISOString(), url: safeNewsUrl(row.shareUrl || row.url, row.code), important: Number(row.titleColor) === 3 || row.titleColor === 'red', source: NEWS_SOURCE.name }];
-  }).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 40);
-  if (rows.length && !items.length) throw new Error('快讯没有有效时间戳');
-  return { status: 'ok', source: NEWS_SOURCE, fetchedAt: now.toISOString(), latestAt: items[0]?.publishedAt ?? null, items };
-}
 
 function clock(value) {
   const digits = String(value ?? '').padStart(6, '0');
